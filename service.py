@@ -89,6 +89,8 @@ def decide(payload, adapter, policy, judge, db):
 
 
 def list_decisions(db, limit=50):
+    if type(limit) is not int or not 1 <= limit <= 100:
+        raise ValueError("Limite invalide / Invalid page limit / Límite no válido")
     rows = db.execute(
         "SELECT id,policy_version,choice,outcome,probability,metadata FROM decisions ORDER BY rowid DESC LIMIT ?",
         (limit,),
