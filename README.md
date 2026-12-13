@@ -25,3 +25,12 @@ Configure el webhook `SCANNING_COMPLETED` de Harbor con `Authorization: Bearer <
 Instale con `python3 -m pip install -r requirements.txt`, defina en privado `TYPESAFE_API_KEY`, `HARBOR_WEBHOOK_TOKEN` y `JEV_REVIEW_TOKEN` (tokens de al menos 16 caracteres), y ejecute `python3 app.py --serve`. El servidor escucha en `127.0.0.1:8098`. El token del webhook protege `POST /scan`; el token de revisión protege `GET /scans`, `POST /review`, `POST /decide` y `GET /decisions`. Demostración: `python3 app.py --demo`. Pruebas: `python3 -m unittest discover -s tests -v`. La API Jev se probó con datos sintéticos; no se conectó una instancia Harbor real.
 
 MIT. Tag: `v0.1.0`.
+
+
+## Mise à jour / Update / Actualización
+
+La lecture de l’historique impose une limite entière entre 1 et 100 avant la requête SQL.
+
+Bound review history pagination before querying SQLite.
+
+Limitar la paginación del historial de revisión antes de consultar SQLite.
